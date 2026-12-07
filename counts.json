@@ -1,15 +1,17 @@
 {
- "total": 437,
+ "total": 691,
  "by_dept": {
   "Accessories": 150,
-  "Bath, Body & Massage": 12,
-  "Christmas Gifts": 16,
-  "For Men": 8,
-  "Home & Comfort": 52,
-  "Jewelry": 199
+  "Bath, Body & Massage": 23,
+  "Christmas Gifts": 19,
+  "For Men": 16,
+  "Home & Comfort": 260,
+  "Home Gifts": 17,
+  "Jewelry": 199,
+  "Kitchen": 7
  },
- "has_pic": 437,
+ "has_pic": 691,
  "us_warehouse": 0,
- "discount": 161,
- "note": "730 items: 618 as of Nov 23 + 119 women's clothing added 2026-11-23 (31 jeans, 15 bling jeans, 43 shirts, 30 denim shorts; 15 bling cards skipped as duplicate SKUs of jeans cards) - 7 Kids & Toys items removed 2026-11-23 (kids clothing goes only to Precious Threads). New clothing priced by cost band, all price_status to_verify; no hosted CJ image URL on file yet for the new clothing - cards show the supplier-page placeholder until images are pulled. CJ prices set at listed cost x 1.5 retail; CJ costs still to verify against live CJ. Checkout wired (Stripe single checkout). + 23 pots & frying pans added 2026-11-23 (18 cards, Kitchen dept, all price_status to_verify; no hosted CJ image URL on file yet for the new kitchen items - cards show the supplier-page placeholder until images are pulled). + 19 frying pans & saucepans added 2026-11-23 (9 cards, run #20, Kitchen dept, all price_status to_verify; no hosted CJ image URL on file yet for the new kitchen items - cards show the supplier-page placeholder until images are pulled). Saucepans gap filled (5 SKUs); no frying pans or sets survived this pass. + 11 roasters added 2026-11-23 (6 cards, run #22, Kitchen dept, cats Roaster Ovens + Roasting Pans, all price_status to_verify; no hosted CJ image URL on file yet for the new kitchen items - cards show the supplier-page placeholder until images are pulled). 2026-11-24: 346 items removed per owner direction; 437 remain (Wona Trading 415, My Wholesale Gifts 21, A La Mode 1)."
+ "discount": 263,
+ "note": "2026-12-07 MWG fill: +254 My Wholesale Gifts items (in stock, photo-rule filtered, cost x1.4 flat pricing, min $2 margin, all below supplier retail). Home & Comfort 52->260, Home Gifts 0->17, Bath 12->23, For Men 8->16, Kitchen 0->7, Christmas Gifts 16->19. No toys (Costway unapproved), no CJ, no price changes to existing 437 items."
 }
