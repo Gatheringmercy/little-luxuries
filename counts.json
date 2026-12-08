@@ -1,17 +1,17 @@
 {
- "total": 691,
+ "total": 693,
  "by_dept": {
-  "Accessories": 150,
-  "Bath, Body & Massage": 23,
-  "Christmas Gifts": 19,
-  "For Men": 16,
-  "Home & Comfort": 260,
-  "Home Gifts": 17,
+  "Accessories": 151,
   "Jewelry": 199,
+  "Home & Comfort": 261,
+  "Christmas Gifts": 19,
+  "Bath, Body & Massage": 23,
+  "For Men": 16,
+  "Home Gifts": 17,
   "Kitchen": 7
  },
- "has_pic": 691,
+ "has_pic": 693,
  "us_warehouse": 0,
  "discount": 263,
- "note": "2026-12-07 MWG fill: +254 My Wholesale Gifts items (in stock, photo-rule filtered, cost x1.4 flat pricing, min $2 margin, all below supplier retail). Home & Comfort 52->260, Home Gifts 0->17, Bath 12->23, For Men 8->16, Kitchen 0->7, Christmas Gifts 16->19. No toys (Costway unapproved), no CJ, no price changes to existing 437 items."
+ "note": "2026-12-07: +2 items moved in from The Crystal Camellia (non-jewelry that did not fit a fine jewelry store): 719659 bamboo knee-high socks set $51.99 (Home & Comfort) and 584799 lace kimono poncho cover-up $91.99 (Accessories). The other 128 items in the Camellia move were already in Little Luxuries, so no duplicates were added and their LL prices were left untouched. No prices changed."
 }
