@@ -1,17 +1,17 @@
 {
- "total": 693,
+ "total": 691,
  "by_dept": {
-  "Accessories": 151,
+  "Accessories": 146,
   "Jewelry": 199,
-  "Home & Comfort": 261,
+  "Home & Comfort": 240,
   "Christmas Gifts": 19,
   "Bath, Body & Massage": 23,
   "For Men": 16,
   "Home Gifts": 17,
-  "Kitchen": 7
+  "Kitchen": 7,
+  "Perfume & Fragrance": 24
  },
- "has_pic": 693,
- "us_warehouse": 0,
- "discount": 263,
- "note": "2026-12-07: +2 items moved in from The Crystal Camellia (non-jewelry that did not fit a fine jewelry store): 719659 bamboo knee-high socks set $51.99 (Home & Comfort) and 584799 lace kimono poncho cover-up $91.99 (Accessories). The other 128 items in the Camellia move were already in Little Luxuries, so no duplicates were added and their LL prices were left untouched. No prices changed."
+ "has_pic": 691,
+ "discount": 239,
+ "note": "2026-12-16: +24 Nandan Sons designer perfume (pictured, priced about half MSRP, profitable over cost+vendor shipping) in new Perfume & Fragrance dept; front cozy section blankets/perfume/stocking sock sets/beauty; earrings off front attention picks. Catalog was 667 pictured after broken-image removal."
 }

@@ -107,17 +107,18 @@ footer .tagline{margin-top:18px}
 <header><h1>Little Luxuries Emporium<span>Gifts and Home Decor</span></h1><button class="cartbtn" id="cartBtn" onclick="openCart()">Cart <span class="badge" id="cartCount">0</span></button></header>
 <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ribbon">&#127873; Christmas Gifts &amp; Home Decor &mdash; Order Now for the Best Chance by Christmas &#127876;</div><section class="hero">
 <img class="heroimg" src="images/christmas-hero.webp" alt="Christmas gifts, garland and glowing lights at Little Luxuries Emporium">
-<div class="over"><h2>&#127876; Merry Christmas from Little Luxuries</h2><p class="sub">Gifts and home decor with Christmas cheer &mdash; order now for the best chance of Christmas delivery.</p><div class="jumpbtns"><a href="#budget-h">Shop by Budget</a><a href="#recipient-h">Shop by Recipient</a><a href="#attention-h">Gifts That Grab Attention</a></div></div>
+<div class="over"><h2>&#127876; Merry Christmas from Little Luxuries</h2><p class="sub">Gifts and home decor with Christmas cheer &mdash; order now for the best chance of Christmas delivery.</p><div class="jumpbtns"><a href="#cozy-h">Blankets, Perfume &amp; Stockings</a><a href="#budget-h">Shop by Budget</a><a href="#recipient-h">Shop by Recipient</a><a href="#attention-h">Gifts That Grab Attention</a></div></div>
 </section>
 <main>
 <div class="trust"><span>&#127873; Pictured gifts</span><span>&#127876; Christmas cheer</span><span>US Christmas collection ships 1&ndash;3 business days</span><span>Ground 1&ndash;7 days after shipping</span><span>Rush not available</span><span><b>Christmas delivery not guaranteed &mdash; order now</b></span></div>
+<section aria-labelledby="cozy-h"><h2 class="sec" id="cozy-h">Blankets, Perfume, Stockings &amp; Beauty Gifts</h2><p>The gifts people grab first &mdash; cozy throw blankets, designer perfume, Christmas stocking sock sets, lip gloss and beauty gift sets, pictured and priced up front. Perfume ships from our New Jersey fragrance supplier with dispatch in about one to two business days and delivery after that; delivery by Christmas is not guaranteed, so order now for the best chance.</p><div class="grid" id="cozyGrid"></div></section>
 <section aria-labelledby="budget-h"><h2 class="sec" id="budget-h">Christmas Gifts by Budget</h2><p>Start with what you want to spend. Tap a budget and we will show only those gifts.</p><div class="landgrid" id="budgetGrid"></div></section>
 <section aria-labelledby="recipient-h"><h2 class="sec" id="recipient-h">Gifts by Recipient</h2><p>For her, for him, for the homebody and the host &mdash; tap who you are shopping for.</p><div class="landgrid" id="recipientGrid"></div></section>
 <section aria-labelledby="attention-h"><h2 class="sec" id="attention-h">Gifts That Grab Attention</h2><p>Our most eye-catching Christmas gifts up front &mdash; pictured, priced and ready to give.</p><div class="grid" id="attentionGrid"></div></section>
 <section aria-labelledby="christmas-delivery-h"><h2 class="sec" id="christmas-delivery-h">Christmas Delivery Collection</h2><p>Order now for Christmas. This collection contains items from our United States gift supplier only, shipped to the continental United States. Orders generally ship within one to three business days; ground delivery generally takes one to seven days after shipping. Rush shipping is not available, shipping is not available to PO boxes, APO/FPO addresses, Alaska, or Hawaii for these items, and delivery by Christmas is not guaranteed. Order now for the best chance.</p><div class="grid" id="christmasDeliveryGrid"></div></section>
 <div class="activefilter" id="activeFilter"></div>
 <h2 class="sec" id="shop-h">Shop All Gifts</h2>
-<input class="search" id="q" type="search" placeholder="Search gifts &mdash; try &lsquo;necklace&rsquo;, &lsquo;hoodie&rsquo;, &lsquo;slippers&rsquo;&hellip;" oninput="render()">
+<input class="search" id="q" type="search" placeholder="Search gifts &mdash; try &lsquo;perfume&rsquo;, &lsquo;blanket&rsquo;, &lsquo;stocking&rsquo;, &lsquo;lip gloss&rsquo;&hellip;" oninput="render()">
 <div class="filters" id="filters"></div>
 <p class="count" id="count"></p>
 <div class="grid" id="grid"></div>
@@ -145,7 +146,7 @@ footer .tagline{margin-top:18px}
 </aside>
 <script>
 let PRODUCTS=[]; let dept='All'; let budgetFilter=null; let recipientFilter=null;
-const DEPTS=['All','Special Offers','Christmas Gifts','Candles','Jewelry','Accessories','Home & Comfort','Bath, Body & Massage','For Men','Clothing','Shoes & Slippers','Pajamas & Loungewear','Electronics & Gadgets','Home Gifts','Kitchen','Kids & Toys'];
+const DEPTS=['All','Special Offers','Christmas Gifts','Perfume & Fragrance','Candles','Jewelry','Accessories','Home & Comfort','Bath, Body & Massage','For Men','Clothing','Shoes & Slippers','Pajamas & Loungewear','Electronics & Gadgets','Home Gifts','Kitchen','Kids & Toys'];
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3400)}
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){const b=document.getElementById('bg');if(b){b.pause();b.style.display='none'}}
 if(location.search.indexOf('paid=1')>=0){toast('Thank you \u2014 your order is in.');try{localStorage.removeItem('ll_cart_v1');}catch(e){}}
@@ -160,6 +161,7 @@ function render(){
  document.getElementById('grid').innerHTML=list.map(p=>card(p)).join('');
  const christmasDelivery=PRODUCTS.filter(p=>p.source==='My Wholesale Gifts').slice().sort((a,b)=>((a.dept==='Christmas Gifts'?0:1)-(b.dept==='Christmas Gifts'?0:1))||byDeptKind(a,b)).slice(0,12);
  const cdGrid=document.getElementById('christmasDeliveryGrid'); if(cdGrid)cdGrid.innerHTML=christmasDelivery.map(p=>card(p)).join('');
+ const cozy=document.getElementById('cozyGrid'); if(cozy&&!cozy.innerHTML)cozy.innerHTML=cozyPicks().map(p=>card(p)).join('');
  const att=document.getElementById('attentionGrid'); if(att&&!att.innerHTML)att.innerHTML=attentionPicks().map(p=>card(p)).join('');
  const af=document.getElementById('activeFilter'); if(af){const parts=[]; if(budgetFilter)parts.push(budgetLabel(budgetFilter)); if(recipientFilter)parts.push(recipientFilter); if(parts.length){af.style.display='block';af.innerHTML='Showing: '+esc(parts.join(' \u00b7 '))+' <button onclick="clearLandingFilters()">Show all gifts</button>';}else af.style.display='none';}
  const disc=PRODUCTS.filter(p=>p.discount);
@@ -175,8 +177,8 @@ function priceOf(p){const n=parseFloat(String(p.price||'').replace(/[^0-9.]/g,''
 function inBudget(p,b){const v=priceOf(p);return b==='u25'?v<25:b==='25-50'?(v>=25&&v<50):b==='50-100'?(v>=50&&v<100):v>=100;}
 function budgetLabel(b){return b==='u25'?'Under $25':b==='25-50'?'$25-$50':b==='50-100'?'$50-$100':'Over $100';}
 function inRecipient(p,r){const hay=(p.name+' '+p.cat+' '+p.dept).toLowerCase();const v=priceOf(p);
- if(r==='For Her')return ['Jewelry','Accessories','Bath, Body & Massage'].includes(p.dept)||/scarf|purse|hair|necklace|earring/.test(hay);
- if(r==='For Him')return p.dept==='For Men'||/watch|hat|sock|cap|wallet|bottle opener/.test(hay);
+ if(r==='For Her')return ['Jewelry','Accessories','Bath, Body & Massage','Perfume & Fragrance'].includes(p.dept)||/scarf|purse|hair|necklace|earring/.test(hay);
+ if(r==='For Him')return p.dept==='For Men'||(p.dept==='Perfume & Fragrance'&&/for men/i.test(p.name))||/watch|hat|sock|cap|wallet|bottle opener/.test(hay);
  if(r==='Homebody')return p.dept==='Home & Comfort'||/blanket|slipper|sock|lantern|candle|throw/.test(hay);
  if(r==='Host')return ['Home Gifts','Kitchen'].includes(p.dept)||/candle holder|planter|wall|mug|tumbler|tealight/.test(hay);
  if(r==='Stocking Stuffers')return v<=25;
@@ -193,9 +195,21 @@ function buildLanding(){
 function setBudget(k){budgetFilter=k;recipientFilter=null;dept='All';buildFilters();render();document.getElementById('shop-h').scrollIntoView({behavior:'smooth'});}
 function setRecipient(r){recipientFilter=r;budgetFilter=null;dept='All';buildFilters();render();document.getElementById('shop-h').scrollIntoView({behavior:'smooth'});}
 function clearLandingFilters(){budgetFilter=null;recipientFilter=null;render();}
+function cozyPicks(){
+ const byPrice=(a,b)=>priceOf(a)-priceOf(b);
+ const blankets=PRODUCTS.filter(p=>p.img&&/throw blanket/i.test(p.name)&&!/kids|poncho/i.test(p.name)).sort(byPrice);
+ const perfume=PRODUCTS.filter(p=>p.img&&p.dept==='Perfume & Fragrance').sort((a,b)=>((/gift set/i.test(b.name)?1:0)-(/gift set/i.test(a.name)?1:0))||byPrice(a,b));
+ const stockings=PRODUCTS.filter(p=>p.img&&/christmas.*socks set|socks.*christmas/i.test(p.name)).sort(byPrice);
+ const beauty=PRODUCTS.filter(p=>p.img&&/lip gloss|makeup palette|eyeshadow palette|face mask set/i.test(p.name)).sort(byPrice);
+ const slippers=PRODUCTS.filter(p=>p.img&&/fluffy.*slippers|faux fur.*slippers/i.test(p.name)).sort(byPrice);
+ const lanes=[blankets,perfume,stockings,beauty,perfume.slice(3),slippers];
+ const out=[];const seen=new Set();
+ for(let i=0;out.length<18&&i<12;i++){for(const lane of lanes){const p=lane[i];if(p&&!seen.has(p.sku)){seen.add(p.sku);out.push(p);if(out.length>=18)break;}}}
+ return out;
+}
 function attentionPicks(){
- const words=/christmas|santa|snowman|nutcracker|gingerbread|reindeer|angel|lantern|wreath|ornament|mama|gift|necklace|earring|blanket|tealight/i;
- const scored=PRODUCTS.filter(p=>p.img&&priceOf(p)>=14&&priceOf(p)<=90).map(p=>({p,s:(p.dept==='Christmas Gifts'?50:0)+(words.test(p.name)?30:0)+(p.discount?5:0)-Math.abs(priceOf(p)-45)/5})).sort((a,b)=>b.s-a.s);
+ const words=/christmas|santa|snowman|nutcracker|gingerbread|reindeer|angel|lantern|wreath|ornament|mama|gift|blanket|perfume|stocking|lip gloss|tealight/i;
+ const scored=PRODUCTS.filter(p=>p.img&&priceOf(p)>=14&&priceOf(p)<=90&&!/earring/i.test(p.name+' '+p.cat)).map(p=>({p,s:(p.dept==='Christmas Gifts'?50:0)+(words.test(p.name)?30:0)+(p.discount?5:0)-Math.abs(priceOf(p)-45)/5})).sort((a,b)=>b.s-a.s);
  const out=[];const seenDept={};const seenKind={};
  for(const {p} of scored){const k=kindOf(p);if((seenDept[p.dept]||0)>=5)continue;if((seenKind[k]||0)>=3)continue;out.push(p);seenDept[p.dept]=(seenDept[p.dept]||0)+1;seenKind[k]=(seenKind[k]||0)+1;if(out.length>=12)break;}
  return out;
