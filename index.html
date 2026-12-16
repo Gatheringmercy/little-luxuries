@@ -87,6 +87,7 @@ footer .tagline{margin-top:18px}
 <div class="over"><h2>Gifts and Home Decor.</h2></div>
 </section>
 <main>
+<section aria-labelledby="christmas-delivery-h"><h2 class="sec" id="christmas-delivery-h">Christmas Delivery Collection</h2><p>Order now for Christmas. This collection contains items from our United States gift supplier only. Orders generally ship within one to three business days; ground delivery generally takes one to seven days. Rush shipping is not available, and delivery by Christmas is not guaranteed.</p><div class="grid" id="christmasDeliveryGrid"></div></section>
 <input class="search" id="q" type="search" placeholder="Search gifts &mdash; try &lsquo;necklace&rsquo;, &lsquo;hoodie&rsquo;, &lsquo;slippers&rsquo;&hellip;" oninput="render()">
 <div class="filters" id="filters"></div>
 <p class="count" id="count"></p>
@@ -128,6 +129,8 @@ function render(){
  if(dept==='All'){list.sort(byDeptKind);}else{list.sort(byKind);}
  document.getElementById('count').textContent=list.length+' products shown of '+PRODUCTS.length+' in the store.';
  document.getElementById('grid').innerHTML=list.map(p=>card(p)).join('');
+ const christmasDelivery=PRODUCTS.filter(p=>p.source==='My Wholesale Gifts').slice().sort((a,b)=>((a.dept==='Christmas Gifts'?0:1)-(b.dept==='Christmas Gifts'?0:1))||byDeptKind(a,b)).slice(0,12);
+ const cdGrid=document.getElementById('christmasDeliveryGrid'); if(cdGrid)cdGrid.innerHTML=christmasDelivery.map(p=>card(p)).join('');
  const disc=PRODUCTS.filter(p=>p.discount);
  disc.sort(byDeptKind);
  document.getElementById('discountGrid').innerHTML=disc.map(p=>card(p)).join('');
