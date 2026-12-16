@@ -88,6 +88,17 @@ footer .tagline{margin-top:18px}
 .giftsec input{margin-right:8px}
 .giftfree{color:var(--green);font-weight:500}
 .emptycart{color:var(--muted);text-align:center;padding:30px 0}
+.jumpbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.jumpbtns a{background:#fff;color:var(--red);text-decoration:none;padding:10px 20px;border-radius:24px;font-weight:500;border:2px solid var(--gold)}
+.trust{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:#fff;border:1px solid var(--gold);border-radius:12px;padding:12px;margin:4px 0 8px;text-align:center}
+.trust span{padding:4px 10px}
+.landgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:16px}
+.landcard{background:#fff;border:2px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:center;padding:0 0 14px;font:inherit;color:var(--text)}
+.landcard:hover{border-color:var(--gold);box-shadow:0 4px 16px rgba(58,42,34,.14)}
+.landcard img{width:100%;height:190px;object-fit:cover;display:block;background:#F6EFE6}
+.landcard b{font-family:var(--serif);font-size:23px;color:var(--red);display:block;margin:10px 8px 2px}
+.landcard span{color:var(--muted);font-size:14px}
+.activefilter{background:var(--green);color:#fff;border-radius:10px;padding:10px 14px;margin:10px 0;display:none}
+.activefilter button{margin-left:10px;border:1px solid #fff;background:none;color:#fff;border-radius:14px;padding:3px 12px;cursor:pointer;font:inherit}
 @media (prefers-reduced-motion:reduce){#bg{display:none}}
 </style></head>
 <body>
@@ -96,10 +107,16 @@ footer .tagline{margin-top:18px}
 <header><h1>Little Luxuries Emporium<span>Gifts and Home Decor</span></h1><button class="cartbtn" id="cartBtn" onclick="openCart()">Cart <span class="badge" id="cartCount">0</span></button></header>
 <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ribbon">&#127873; Christmas Gifts &amp; Home Decor &mdash; Order Now for the Best Chance by Christmas &#127876;</div><section class="hero">
 <img class="heroimg" src="images/christmas-hero.webp" alt="Christmas gifts, garland and glowing lights at Little Luxuries Emporium">
-<div class="over"><h2>&#127876; Merry Christmas from Little Luxuries</h2><p class="sub">Gifts and home decor with Christmas cheer &mdash; order now for the best chance of Christmas delivery.</p></div>
+<div class="over"><h2>&#127876; Merry Christmas from Little Luxuries</h2><p class="sub">Gifts and home decor with Christmas cheer &mdash; order now for the best chance of Christmas delivery.</p><div class="jumpbtns"><a href="#budget-h">Shop by Budget</a><a href="#recipient-h">Shop by Recipient</a><a href="#attention-h">Gifts That Grab Attention</a></div></div>
 </section>
 <main>
+<div class="trust"><span>&#127873; Pictured gifts</span><span>&#127876; Christmas cheer</span><span>US Christmas collection ships 1&ndash;3 business days</span><span>Ground 1&ndash;7 days after shipping</span><span>Rush not available</span><span><b>Christmas delivery not guaranteed &mdash; order now</b></span></div>
+<section aria-labelledby="budget-h"><h2 class="sec" id="budget-h">Christmas Gifts by Budget</h2><p>Start with what you want to spend. Tap a budget and we will show only those gifts.</p><div class="landgrid" id="budgetGrid"></div></section>
+<section aria-labelledby="recipient-h"><h2 class="sec" id="recipient-h">Gifts by Recipient</h2><p>For her, for him, for the homebody and the host &mdash; tap who you are shopping for.</p><div class="landgrid" id="recipientGrid"></div></section>
+<section aria-labelledby="attention-h"><h2 class="sec" id="attention-h">Gifts That Grab Attention</h2><p>Our most eye-catching Christmas gifts up front &mdash; pictured, priced and ready to give.</p><div class="grid" id="attentionGrid"></div></section>
 <section aria-labelledby="christmas-delivery-h"><h2 class="sec" id="christmas-delivery-h">Christmas Delivery Collection</h2><p>Order now for Christmas. This collection contains items from our United States gift supplier only, shipped to the continental United States. Orders generally ship within one to three business days; ground delivery generally takes one to seven days after shipping. Rush shipping is not available, shipping is not available to PO boxes, APO/FPO addresses, Alaska, or Hawaii for these items, and delivery by Christmas is not guaranteed. Order now for the best chance.</p><div class="grid" id="christmasDeliveryGrid"></div></section>
+<div class="activefilter" id="activeFilter"></div>
+<h2 class="sec" id="shop-h">Shop All Gifts</h2>
 <input class="search" id="q" type="search" placeholder="Search gifts &mdash; try &lsquo;necklace&rsquo;, &lsquo;hoodie&rsquo;, &lsquo;slippers&rsquo;&hellip;" oninput="render()">
 <div class="filters" id="filters"></div>
 <p class="count" id="count"></p>
@@ -127,22 +144,24 @@ footer .tagline{margin-top:18px}
 </div>
 </aside>
 <script>
-let PRODUCTS=[]; let dept='All';
+let PRODUCTS=[]; let dept='All'; let budgetFilter=null; let recipientFilter=null;
 const DEPTS=['All','Special Offers','Christmas Gifts','Candles','Jewelry','Accessories','Home & Comfort','Bath, Body & Massage','For Men','Clothing','Shoes & Slippers','Pajamas & Loungewear','Electronics & Gadgets','Home Gifts','Kitchen','Kids & Toys'];
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3400)}
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){const b=document.getElementById('bg');if(b){b.pause();b.style.display='none'}}
 if(location.search.indexOf('paid=1')>=0){toast('Thank you \u2014 your order is in.');try{localStorage.removeItem('ll_cart_v1');}catch(e){}}
 if(location.search.indexOf('cancelled=1')>=0){toast('Checkout cancelled \u2014 nothing was charged.')}
-fetch('products.json').then(r=>r.json()).then(d=>{PRODUCTS=d;buildFilters();render();syncCartPrices();});
-function buildFilters(){document.getElementById('filters').innerHTML=DEPTS.map(x=>`<button class="${x===dept?'on':''}" onclick="dept='${x.replace(/'/g,"\\'")}';buildFilters();render()">${x}</button>`).join('')}
+fetch('products.json').then(r=>r.json()).then(d=>{PRODUCTS=d;buildFilters();buildLanding();render();syncCartPrices();});
+function buildFilters(){const avail=DEPTS.filter(x=>x==='All'||(x==='Special Offers'?PRODUCTS.some(p=>p.discount):PRODUCTS.some(p=>p.dept===x)));document.getElementById('filters').innerHTML=avail.map(x=>`<button class="${x===dept?'on':''}" onclick="dept='${x.replace(/'/g,"\\'")}';buildFilters();render()">${x}</button>`).join('')}
 function render(){
  const q=(document.getElementById('q').value||'').toLowerCase();
- const list=PRODUCTS.filter(p=>((dept==='All')||(dept==='Special Offers'?p.discount:p.dept===dept))&&(!q||(p.name+' '+p.cat+' '+p.sku).toLowerCase().includes(q)));
+ const list=PRODUCTS.filter(p=>((dept==='All')||(dept==='Special Offers'?p.discount:p.dept===dept))&&(!budgetFilter||inBudget(p,budgetFilter))&&(!recipientFilter||inRecipient(p,recipientFilter))&&(!q||(p.name+' '+p.cat+' '+p.sku).toLowerCase().includes(q)));
  if(dept==='All'){list.sort(byDeptKind);}else{list.sort(byKind);}
  document.getElementById('count').textContent=list.length+' products shown of '+PRODUCTS.length+' in the store.';
  document.getElementById('grid').innerHTML=list.map(p=>card(p)).join('');
  const christmasDelivery=PRODUCTS.filter(p=>p.source==='My Wholesale Gifts').slice().sort((a,b)=>((a.dept==='Christmas Gifts'?0:1)-(b.dept==='Christmas Gifts'?0:1))||byDeptKind(a,b)).slice(0,12);
  const cdGrid=document.getElementById('christmasDeliveryGrid'); if(cdGrid)cdGrid.innerHTML=christmasDelivery.map(p=>card(p)).join('');
+ const att=document.getElementById('attentionGrid'); if(att&&!att.innerHTML)att.innerHTML=attentionPicks().map(p=>card(p)).join('');
+ const af=document.getElementById('activeFilter'); if(af){const parts=[]; if(budgetFilter)parts.push(budgetLabel(budgetFilter)); if(recipientFilter)parts.push(recipientFilter); if(parts.length){af.style.display='block';af.innerHTML='Showing: '+esc(parts.join(' \u00b7 '))+' <button onclick="clearLandingFilters()">Show all gifts</button>';}else af.style.display='none';}
  const disc=PRODUCTS.filter(p=>p.discount);
  disc.sort(byDeptKind);
  document.getElementById('discountGrid').innerHTML=disc.map(p=>card(p)).join('');
@@ -150,6 +169,36 @@ function render(){
  for(let i=0;i<buys.length;i++){buys[i].addEventListener('click',function(){startCheckout(this);});}
  const adds=document.querySelectorAll('[data-add]');
  for(let i=0;i<adds.length;i++){adds[i].addEventListener('click',function(){addToCart(this);});}
+}
+
+function priceOf(p){const n=parseFloat(String(p.price||'').replace(/[^0-9.]/g,''));return isNaN(n)?9999:n;}
+function inBudget(p,b){const v=priceOf(p);return b==='u25'?v<25:b==='25-50'?(v>=25&&v<50):b==='50-100'?(v>=50&&v<100):v>=100;}
+function budgetLabel(b){return b==='u25'?'Under $25':b==='25-50'?'$25-$50':b==='50-100'?'$50-$100':'Over $100';}
+function inRecipient(p,r){const hay=(p.name+' '+p.cat+' '+p.dept).toLowerCase();const v=priceOf(p);
+ if(r==='For Her')return ['Jewelry','Accessories','Bath, Body & Massage'].includes(p.dept)||/scarf|purse|hair|necklace|earring/.test(hay);
+ if(r==='For Him')return p.dept==='For Men'||/watch|hat|sock|cap|wallet|bottle opener/.test(hay);
+ if(r==='Homebody')return p.dept==='Home & Comfort'||/blanket|slipper|sock|lantern|candle|throw/.test(hay);
+ if(r==='Host')return ['Home Gifts','Kitchen'].includes(p.dept)||/candle holder|planter|wall|mug|tumbler|tealight/.test(hay);
+ if(r==='Stocking Stuffers')return v<=25;
+ if(r==='Secret Santa')return v<=50;
+ return true;}
+function pickPhoto(list){const pref=list.filter(p=>p.img).sort((a,b)=>((b.dept==='Christmas Gifts')-(a.dept==='Christmas Gifts'))||priceOf(b)-priceOf(a));return pref[0];}
+function landCard(title,sub,p,onclick){const src=p?String(p.img||'').replace(/^http:\/\//,'https://'):'';return `<button type="button" class="landcard" onclick="${onclick}">${src?`<img src="${esc(src)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none'">`:''}<b>${esc(title)}</b><span>${esc(sub)}</span></button>`;}
+function buildLanding(){
+ const budgets=[['u25','Under $25'],['25-50','$25 - $50'],['50-100','$50 - $100'],['o100','Over $100']];
+ document.getElementById('budgetGrid').innerHTML=budgets.map(([k,label])=>{const list=PRODUCTS.filter(p=>inBudget(p,k));return landCard(label,list.length+' gifts',pickPhoto(list),`setBudget('${k}')`);}).join('');
+ const recips=['For Her','For Him','Homebody','Host','Stocking Stuffers','Secret Santa'];
+ document.getElementById('recipientGrid').innerHTML=recips.map(r=>{const list=PRODUCTS.filter(p=>inRecipient(p,r));return landCard(r,list.length+' gifts',pickPhoto(list),`setRecipient('${r}')`);}).join('');
+}
+function setBudget(k){budgetFilter=k;recipientFilter=null;dept='All';buildFilters();render();document.getElementById('shop-h').scrollIntoView({behavior:'smooth'});}
+function setRecipient(r){recipientFilter=r;budgetFilter=null;dept='All';buildFilters();render();document.getElementById('shop-h').scrollIntoView({behavior:'smooth'});}
+function clearLandingFilters(){budgetFilter=null;recipientFilter=null;render();}
+function attentionPicks(){
+ const words=/christmas|santa|snowman|nutcracker|gingerbread|reindeer|angel|lantern|wreath|ornament|mama|gift|necklace|earring|blanket|tealight/i;
+ const scored=PRODUCTS.filter(p=>p.img&&priceOf(p)>=14&&priceOf(p)<=90).map(p=>({p,s:(p.dept==='Christmas Gifts'?50:0)+(words.test(p.name)?30:0)+(p.discount?5:0)-Math.abs(priceOf(p)-45)/5})).sort((a,b)=>b.s-a.s);
+ const out=[];const seenDept={};const seenKind={};
+ for(const {p} of scored){const k=kindOf(p);if((seenDept[p.dept]||0)>=5)continue;if((seenKind[k]||0)>=3)continue;out.push(p);seenDept[p.dept]=(seenDept[p.dept]||0)+1;seenKind[k]=(seenKind[k]||0)+1;if(out.length>=12)break;}
+ return out;
 }
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 // Uniform order: inside each department, items group by kind — all the
