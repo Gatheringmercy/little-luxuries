@@ -1,15 +1,5 @@
 [
  {
-  "sku": "701655",
-  "name": "18K Gold Dipped MAMA Plate Pendant Figaro Chain Necklace",
-  "price": "45.99",
-  "img": "https://www.wonatrading.com/images/20260123/thumb/18K-Gold-Dipped-MAMA-Plate-Pendant-Figaro-Chain-Necklace@701655@600@01@200.jpg",
-  "cat": "Accessories",
-  "dept": "Accessories",
-  "source": "Wona Trading",
-  "discount": true
- },
- {
   "sku": "701654",
   "name": "18K Gold Dipped MAMA Letter Plate Pendant Necklace",
   "price": "45.99",
@@ -110,16 +100,6 @@
   "discount": false
  },
  {
-  "sku": "709223",
-  "name": "3PCS - Boho Beaded Tassel Charm Multi Layered Bracelets",
-  "price": "55.99",
-  "img": "https://www.wonatrading.com/images/20260701/thumb/FB0370-@MX@TZ-065_075H@709223@1050@01@200.jpg",
-  "cat": "Accessories",
-  "dept": "Accessories",
-  "source": "Wona Trading",
-  "discount": false
- },
- {
   "sku": "700927",
   "name": "5PCS - Seashell Twisted Starburst Beaded Whale Tale Band Stackable Ring Set",
   "price": "41.99",
@@ -144,26 +124,6 @@
   "name": "6PCS - Stackable Heart Love Ring Set",
   "price": "47.99",
   "img": "https://www.wonatrading.com/images/20261104/thumb/SR177-@GWH@6p-size7-01H-02H-025H-04H@722610@700@01@200.jpg",
-  "cat": "Accessories",
-  "dept": "Accessories",
-  "source": "Wona Trading",
-  "discount": false
- },
- {
-  "sku": "722561",
-  "name": "Stainless Steel Beaded Chain Anklet, Gold",
-  "price": "41.99",
-  "img": "https://www.wonatrading.com/images/20261104/thumb/FA005-@GD@0635_1L@722561@550@01@200.jpg",
-  "cat": "Accessories",
-  "dept": "Accessories",
-  "source": "Wona Trading",
-  "discount": true
- },
- {
-  "sku": "671142",
-  "name": "Gold Dipped CZ Stone Paved Link Accent Paperclip Chain Anklet",
-  "price": "50.99",
-  "img": "https://www.wonatrading.com/images/20250226/thumb/FA0101-@GD@CZ-07H-05X02@671142@800@01@200.jpg",
   "cat": "Accessories",
   "dept": "Accessories",
   "source": "Wona Trading",
@@ -2458,17 +2418,6 @@
   "discount": false
  },
  {
-  "sku": "723734",
-  "name": "Cozy Textured Chunky Faux Fur Winter Bucket Hat",
-  "price": "19.99",
-  "img": "https://www.wonatrading.com/images/20261117/thumb/H22023-@01@ONESIZE-100PO@723734@575@01@200.jpg",
-  "cat": "Hats",
-  "dept": "Accessories",
-  "source": "Wona Trading",
-  "was_price": "43.99",
-  "discount": true
- },
- {
   "sku": "568642",
   "name": "Teddy Sherpa Bucket Hat",
   "price": "50.99",
@@ -4299,237 +4248,6 @@
   "dept": "Accessories",
   "source": "A La Mode",
   "discount": false
- },
- {
-  "sku": "10016182",
-  "name": "Chic Chevron Stool",
-  "price": "109.99",
-  "img": "https://s.yimg.com/aah/yhst-38483213383664/chic-chevron-stool-18.png",
-  "cat": "Home Decor",
-  "dept": "Home & Comfort",
-  "source": "My Wholesale Gifts",
-  "was_price": "150",
-  "discount": true
- },
- {
-  "sku": "10016683",
-  "name": "Green Jar Candle Lantern",
-  "price": "39.99",
-  "img": "https://s.yimg.com/aah/yhst-38483213383664/green-jar-candle-lantern-40.png",
-  "cat": "Lanterns",
-  "dept": "Home & Comfort",
-  "source": "My Wholesale Gifts",
-  "was_price": "55",
-  "discount": true
- },
- {
-  "sku": "10016809",
-  "name": "Orion Ceramic Vase",
-  "price": "39.99",
-  "img": "https://s.yimg.com/aah/yhst-38483213383664/orion-ceramic-vase-18.png",
-  "cat": "Decorative Vases",
-  "dept": "Home & Comfort",
-  "source": "My Wholesale Gifts",
-  "was_price": "55",
-  "discount": true
- },
- {
-  "sku": "10016951",
-  "name": "Crown Heart Picture Frame 5 X 5",
-  "price": "44.99",
-  "img": "https://s.yimg.com/aah/yhst-38483213383664/crown-heart-picture-frame-5-x-5-19.png",
-  "cat": "Home Decor",
-  "dept": "Home & Comfort",
-  "source": "My Wholesale Gifts",
-  "was_price": "55",
-  "discount": true
- },
- {
-  "sku": "10017345",
-  "name": "Intermix Tray",
-  "price": "44.99",
-  "img": "https://s.yimg.com/aah/yhst-38483213383664/intermix-tray-32.png",
-  "cat": "Kitchen Items",
-  "dept": "Home & Comfort",
-  "source": "My Wholesale Gifts",
-  "was_price": "55",
-  "discount": true
- },
- {
-  "sku": "10017368",
-  "name": "Labyrinth Pewter Lantern",
-  "price": "54.99",
-  "img": "https://s.yimg.com/aah/yhst-38483213383664/labyrinth-pewter-lantern-37.png",
-  "cat": "Lanterns",
-  "dept": "Home & Comfort",
-  "source": "My Wholesale Gifts",
-  "was_price": "75",
-  "discount": true
- },
- {
-  "sku": "10017609",
-  "name": "Elegant Fleur De Lis Candle Stand Set - Perfect for Home Decor and Gifts",
-  "price": "44.99",
-  "img": "https://s.yimg.com/aah/yhst-38483213383664/fleur-de-lis-duo-candle-stand-32.png",
-  "cat": "Candle Holders",
-  "dept": "Home & Comfort",
-  "source": "My Wholesale Gifts",
-  "was_price": "55",
-  "discount": true
- },
- {
-  "sku": "10017852",
-  "name": "Intricate Fish Wall Decor",
-  "price": "94.99",
-  "img": "https://s.yimg.com/aah/yhst-38483213383664/intricate-fish-wall-decor-28.png",
-  "cat": "Coastal Decor",
-  "dept": "Home & Comfort",
-  "source": "My Wholesale Gifts",
-  "was_price": "125",
-  "discount": true
- },
- {
-  "sku": "10017963",
-  "name": "Propel Candle Wall Sconce",
-  "price": "29.99",
-  "img": "https://s.yimg.com/aah/yhst-38483213383664/propel-candle-wall-sconce-29.png",
-  "cat": "Candle Holders",
-  "dept": "Home & Comfort",
-  "source": "My Wholesale Gifts",
-  "was_price": "40.00",
-  "discount": true
- },
- {
-  "sku": "10018358",
-  "name": "Gray Crackle Glass Table Lamp",
-  "price": "109.99",
-  "img": "https://s.yimg.com/aah/yhst-38483213383664/gray-crackle-glass-table-lamp-22.png",
-  "cat": "Home Decor",
-  "dept": "Home & Comfort",
-  "source": "My Wholesale Gifts",
-  "was_price": "138.95",
-  "discount": true
- },
- {
-  "sku": "10018370",
-  "name": "Vineyard 2-Tier Standing Tray",
-  "price": "64.99",
-  "img": "https://s.yimg.com/aah/yhst-38483213383664/vineyard-2-tier-standing-tray-27.png",
-  "cat": "Kitchen Items",
-  "dept": "Home & Comfort",
-  "source": "My Wholesale Gifts",
-  "was_price": "100",
-  "discount": true
- },
- {
-  "sku": "10018382",
-  "name": "White Wire Wall Shelf",
-  "price": "64.99",
-  "img": "https://s.yimg.com/aah/yhst-38483213383664/white-wire-wall-shelf-32.png",
-  "cat": "Wall Decor",
-  "dept": "Home & Comfort",
-  "source": "My Wholesale Gifts",
-  "was_price": "85",
-  "discount": true
- },
- {
-  "sku": "10018524",
-  "name": "Rose Metal Frame Caring Lantern",
-  "price": "34.99",
-  "img": "https://s.yimg.com/aah/yhst-38483213383664/rose-metal-frame-caring-lantern-6.jpg",
-  "cat": "Lanterns",
-  "dept": "Home & Comfort",
-  "source": "My Wholesale Gifts",
-  "was_price": "45",
-  "discount": true
- },
- {
-  "sku": "10018587",
-  "name": "Farmhouse Rooster Decorative Plate - Rustic Kitchen Wall Decor",
-  "price": "59.99",
-  "img": "https://s.yimg.com/aah/yhst-38483213383664/rooster-decorative-plate-16.jpg",
-  "cat": "Collectibles",
-  "dept": "Home & Comfort",
-  "source": "My Wholesale Gifts",
-  "was_price": "85",
-  "discount": true
- },
- {
-  "sku": "5001029",
-  "name": "Monterey Day Dream Decorative Mirror",
-  "price": "119.99",
-  "img": "https://s.yimg.com/aah/yhst-38483213383664/monterey-day-dream-decorative-mirror-7.png",
-  "cat": "Wall Decor",
-  "dept": "Home & Comfort",
-  "source": "My Wholesale Gifts",
-  "was_price": "200",
-  "discount": true
- },
- {
-  "sku": "5001030",
-  "name": "Pomona Your Beautiful Smile Mirror",
-  "price": "109.99",
-  "img": "https://s.yimg.com/aah/yhst-38483213383664/pomona-your-beautiful-smile-mirror-7.png",
-  "cat": "Wall Decor",
-  "dept": "Home & Comfort",
-  "source": "My Wholesale Gifts",
-  "was_price": "150",
-  "discount": true
- },
- {
-  "sku": "5001050",
-  "name": "Storico Black And Gold Spike Sculptures",
-  "price": "49.99",
-  "img": "https://s.yimg.com/aah/yhst-38483213383664/storico-black-and-gold-spike-sculptures-7.png",
-  "cat": "Statues",
-  "dept": "Home & Comfort",
-  "source": "My Wholesale Gifts",
-  "was_price": "65",
-  "discount": true
- },
- {
-  "sku": "5001092",
-  "name": "South Beach Good Vibes Mirror Tray",
-  "price": "89.99",
-  "img": "https://s.yimg.com/aah/yhst-38483213383664/south-beach-good-vibes-mirror-tray-7.png",
-  "cat": "Kitchen Items",
-  "dept": "Home & Comfort",
-  "source": "My Wholesale Gifts",
-  "was_price": "125",
-  "discount": true
- },
- {
-  "sku": "5001095",
-  "name": "Positano Dream Big Mirror Tray",
-  "price": "64.99",
-  "img": "https://s.yimg.com/aah/yhst-38483213383664/positano-dream-big-mirror-tray-7.png",
-  "cat": "Kitchen Items",
-  "dept": "Home & Comfort",
-  "source": "My Wholesale Gifts",
-  "was_price": "95",
-  "discount": true
- },
- {
-  "sku": "5001096",
-  "name": "Positano Dream Big Large Mirror Tray",
-  "price": "89.99",
-  "img": "https://s.yimg.com/aah/yhst-38483213383664/positano-dream-big-large-mirror-tray-7.png",
-  "cat": "Kitchen Items",
-  "dept": "Home & Comfort",
-  "source": "My Wholesale Gifts",
-  "was_price": "125",
-  "discount": true
- },
- {
-  "sku": "10018919",
-  "name": "Modern White and Blue Splash Table Lamp - Stylish Lighting for Any Room",
-  "price": "124.99",
-  "img": "https://s.yimg.com/aah/yhst-38483213383664/white-blue-splash-table-lamp-7.png",
-  "cat": "Wholesale Lamps",
-  "dept": "Home & Comfort",
-  "source": "My Wholesale Gifts",
-  "was_price": "147.95",
-  "discount": true
  },
  {
   "sku": "10018083",

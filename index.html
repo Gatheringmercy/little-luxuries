@@ -13,7 +13,19 @@ header{position:sticky;top:0;background:rgba(255,249,240,.96);border-bottom:2px 
 h1{font-family:var(--serif);font-weight:600;font-size:30px;color:var(--red);letter-spacing:.02em}
 h1 span{font-size:13px;color:var(--green);letter-spacing:.2em;text-transform:uppercase;display:block;font-family:var(--sans)}
 .hero{position:relative;max-height:520px;overflow:hidden}
-.hero video{width:100%;height:520px;object-fit:cover;display:block}
+.hero .heroimg{width:100%;height:520px;object-fit:cover;display:block}
+.hero{border-bottom:4px solid var(--gold)}
+.hero .over{background:linear-gradient(180deg,rgba(31,92,61,.05),rgba(88,20,32,.62))}
+.hero h2{text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.hero .sub{font-size:19px;max-width:640px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.lights{display:flex;justify-content:space-between;padding:8px 14px 0;background:linear-gradient(180deg,#173d28,#1F5C3D)}
+.lights i{width:11px;height:11px;border-radius:50%;display:block;box-shadow:0 0 12px 3px currentColor;animation:tw 1.6s ease-in-out infinite alternate}
+.lights i:nth-child(4n+1){color:#ffd76a;background:#ffd76a}.lights i:nth-child(4n+2){color:#ff5a5a;background:#ff5a5a;animation-delay:.4s}.lights i:nth-child(4n+3){color:#7ee2a0;background:#7ee2a0;animation-delay:.8s}.lights i:nth-child(4n){color:#fff3d6;background:#fff3d6;animation-delay:1.2s}
+@keyframes tw{from{opacity:.45}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.lights i{animation:none}}
+.ribbon{background:var(--red);color:#fff;text-align:center;padding:10px 16px;font-size:16px;letter-spacing:.04em}
+.card{box-shadow:0 2px 10px rgba(58,42,34,.07)}
+.card:hover{border-color:var(--gold)}
 .hero .over{position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,92,61,.10),rgba(58,42,34,.55));display:flex;flex-direction:column;justify-content:flex-end;padding:32px;color:#fff}
 .hero h2{font-family:var(--serif);font-size:clamp(34px,6vw,58px);font-weight:600}
 main{max-width:1200px;margin:0 auto;padding:28px 20px 60px}
@@ -79,12 +91,12 @@ footer .tagline{margin-top:18px}
 @media (prefers-reduced-motion:reduce){#bg{display:none}}
 </style></head>
 <body>
-<video id="bg" src="bg.mp4" muted loop autoplay playsinline aria-hidden="true"></video>
+
 <div id="bgwrap" aria-hidden="true"></div>
 <header><h1>Little Luxuries Emporium<span>Gifts and Home Decor</span></h1><button class="cartbtn" id="cartBtn" onclick="openCart()">Cart <span class="badge" id="cartCount">0</span></button></header>
-<section class="hero">
-<video src="hero.mp4" poster="hero-poster.jpg" muted loop autoplay playsinline preload="metadata" aria-label="Inside Little Luxuries Emporium"></video>
-<div class="over"><h2>Gifts and Home Decor.</h2></div>
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ribbon">&#127873; Christmas Gifts &amp; Home Decor &mdash; Order Now for the Best Chance by Christmas &#127876;</div><section class="hero">
+<img class="heroimg" src="images/christmas-hero.webp" alt="Christmas gifts, garland and glowing lights at Little Luxuries Emporium">
+<div class="over"><h2>&#127876; Merry Christmas from Little Luxuries</h2><p class="sub">Gifts and home decor with Christmas cheer &mdash; order now for the best chance of Christmas delivery.</p></div>
 </section>
 <main>
 <section aria-labelledby="christmas-delivery-h"><h2 class="sec" id="christmas-delivery-h">Christmas Delivery Collection</h2><p>Order now for Christmas. This collection contains items from our United States gift supplier only, shipped to the continental United States. Orders generally ship within one to three business days; ground delivery generally takes one to seven days after shipping. Rush shipping is not available, shipping is not available to PO boxes, APO/FPO addresses, Alaska, or Hawaii for these items, and delivery by Christmas is not guaranteed. Order now for the best chance.</p><div class="grid" id="christmasDeliveryGrid"></div></section>
@@ -337,7 +349,8 @@ function startCheckout(btn){
 }
 function card(p){
  const isCJ = p.source==='CJ Dropshipping';
- const img = p.has_pic?`<img src="${esc(p.img)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:`<div class="nopic">Picture on the supplier page &mdash; review before live</div>`;
+ const src=String(p.img||'').replace(/^http:\/\//,'https://');
+ const img = src?`<img src="${esc(src)}" alt="${esc(p.name)}" loading="lazy" onerror="this.outerHTML='<div class=\'nopic\'>&#127873; Little Luxuries Emporium</div>'">`:`<div class="nopic">&#127873; Little Luxuries Emporium</div>`;
  // Size/style chart: each size or style with its own plain price — never a
  // range. The shopper picks one; Buy charges the picked price. For a plus-
  // size chart the main price is the flat S–XL price and nothing is picked
