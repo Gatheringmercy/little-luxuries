@@ -140,6 +140,7 @@ footer .tagline{margin-top:18px}
 <div class="body"><div id="cartLines"></div><div id="giftWrap"></div></div>
 <div class="foot">
 <div class="subtotal"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+<input id="promoCode" type="text" placeholder="Discount code (if you have one)" aria-label="Discount code" autocomplete="off" style="width:100%;box-sizing:border-box;padding:11px 13px;margin:10px 0;border:1px solid #ccc;border-radius:10px;font:inherit">
 <button class="checkout" id="cartCheckoutBtn" onclick="checkoutCart()">Checkout</button>
 <button class="keep" onclick="closeCart()">Keep shopping</button>
 </div>
@@ -383,13 +384,14 @@ function checkoutCart(){
   return o;
  })};
  if(Cart.giftSku)payload.gift_sku=Cart.giftSku;
+ var pc=(document.getElementById('promoCode')||{}).value; if(pc)payload.promo_code=pc;
  fetch('/api/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(r=>r.json()).then(d=>{
   if(d&&d.url){window.location.href=d.url;return;}
   btn.disabled=false;btn.textContent=oldText;
   toast('Checkout isn\u2019t ready yet \u2014 please try again in a moment.');
  }).catch(()=>{
   btn.disabled=false;btn.textContent=oldText;
-  toast('Checkout isn\u2019t ready yet \u2014 please try again in a moment.');
+  toast((d&&d.error)||'Checkout isn\u2019t ready yet \u2014 please try again in a moment.');
  });
 }
 // One checkout for every product: the Buy button asks the site's checkout
@@ -401,13 +403,13 @@ function startCheckout(btn){
  if(!name||!cents){toast('Sorry \u2014 that item can\u2019t be checked out yet.');return;}
  btn.disabled=true;
  const oldText=btn.textContent;btn.textContent='Opening checkout\u2026';
- fetch('/api/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,price_cents:cents,sku:sku})}).then(r=>r.json()).then(d=>{
+ fetch('/api/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,price_cents:cents,sku:sku,promo_code:(document.getElementById('promoCode')||{}).value||''})}).then(r=>r.json()).then(d=>{
   if(d&&d.url){window.location.href=d.url;return;}
   btn.disabled=false;btn.textContent=oldText;
   toast('Checkout isn\u2019t ready yet \u2014 please try again in a moment.');
  }).catch(()=>{
   btn.disabled=false;btn.textContent=oldText;
-  toast('Checkout isn\u2019t ready yet \u2014 please try again in a moment.');
+  toast((d&&d.error)||'Checkout isn\u2019t ready yet \u2014 please try again in a moment.');
  });
 }
 function card(p){

@@ -250,6 +250,22 @@ module.exports = async (req, res) => {
     return;
   }
 
+  // Referral discount approved by Mercy 2026-12-17: FAMILY15 = 15% off
+  // paid items (free gift stays $0). Validated on the server.
+  const promo = String(body.promo_code || "").trim().toUpperCase();
+  if (promo) {
+    if (promo !== "FAMILY15") {
+      bad(res, 400, "That discount code was not recognized.");
+      return;
+    }
+    for (const li of lineItems) {
+      if (li.price_data.unit_amount > 0) {
+        li.price_data.unit_amount = Math.max(50, Math.round(li.price_data.unit_amount * 0.85));
+      }
+    }
+    sessionMeta = Object.assign({}, sessionMeta, { promo_code: promo, promo_percent_off: "15" });
+  }
+
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) {
     res.status(500).json({ error: "Checkout is not configured yet." });
