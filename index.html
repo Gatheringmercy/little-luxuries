@@ -210,7 +210,7 @@ function cozyPicks(){
 }
 function attentionPicks(){
  const words=/christmas|santa|snowman|nutcracker|gingerbread|reindeer|angel|lantern|wreath|ornament|mama|gift|blanket|perfume|stocking|lip gloss|tealight/i;
- const scored=PRODUCTS.filter(p=>p.img&&priceOf(p)>=14&&priceOf(p)<=90&&!/earring/i.test(p.name+' '+p.cat)).map(p=>({p,s:(p.dept==='Christmas Gifts'?50:0)+(words.test(p.name)?30:0)+(p.discount?5:0)-Math.abs(priceOf(p)-45)/5})).sort((a,b)=>b.s-a.s);
+ const scored=PRODUCTS.filter(p=>p.img&&priceOf(p)>=14&&priceOf(p)<=60&&!/earring/i.test(p.name+' '+p.cat)).map(p=>({p,s:(p.dept==='Christmas Gifts'?50:0)+(words.test(p.name)?30:0)+(p.discount?5:0)-Math.abs(priceOf(p)-45)/5})).sort((a,b)=>b.s-a.s);
  const out=[];const seenDept={};const seenKind={};
  for(const {p} of scored){const k=kindOf(p);if((seenDept[p.dept]||0)>=5)continue;if((seenKind[k]||0)>=3)continue;out.push(p);seenDept[p.dept]=(seenDept[p.dept]||0)+1;seenKind[k]=(seenKind[k]||0)+1;if(out.length>=12)break;}
  return out;
