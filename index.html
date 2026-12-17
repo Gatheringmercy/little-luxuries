@@ -198,7 +198,7 @@ function setRecipient(r){recipientFilter=r;budgetFilter=null;dept='All';buildFil
 function clearLandingFilters(){budgetFilter=null;recipientFilter=null;render();}
 function cozyPicks(){
  const byPrice=(a,b)=>priceOf(a)-priceOf(b);
- const blankets=PRODUCTS.filter(p=>p.img&&/throw blanket/i.test(p.name)&&!/kids|poncho/i.test(p.name)).sort(byPrice);
+ const blankets=PRODUCTS.filter(p=>p.img&&/throw blanket/i.test(p.name)&&!/kids|poncho/i.test(p.name)&&priceOf(p)<=60).sort(byPrice);
  const perfume=PRODUCTS.filter(p=>p.img&&p.dept==='Perfume & Fragrance').sort((a,b)=>((/gift set/i.test(b.name)?1:0)-(/gift set/i.test(a.name)?1:0))||byPrice(a,b));
  const stockings=PRODUCTS.filter(p=>p.img&&/christmas.*socks set|socks.*christmas/i.test(p.name)).sort(byPrice);
  const beauty=PRODUCTS.filter(p=>p.img&&/lip gloss|makeup palette|eyeshadow palette|face mask set/i.test(p.name)).sort(byPrice);
